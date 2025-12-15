@@ -1,0 +1,19 @@
+----------------------------------------
+             HOSPITAL BILL
+----------------------------------------
+Patient ID       : 405
+Name             : SEETHA
+Age              : 38
+Gender           : FEMALE
+Ward             : GENERAL
+Disease          : UNKNOWN
+Doctor Assigned  : DR.LAKSHMI
+----------------------------------------
+Admission Date   : 2025-01-04
+Discharge Date   : 2025-01-06
+Total Stay Days  : 3
+----------------------------------------
+TOTAL BILL AMOUNT: ₹ 3000.0
+----------------------------------------
+      Thank you. Get well soon!
+----------------------------------------

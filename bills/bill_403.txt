@@ -1,0 +1,19 @@
+----------------------------------------
+             HOSPITAL BILL
+----------------------------------------
+Patient ID       : 403
+Name             : MAHESH
+Age              : 40
+Gender           : MALE
+Ward             : PRIVATE
+Disease          : UNKNOWN
+Doctor Assigned  : DR.PRAVEEN
+----------------------------------------
+Admission Date   : 2025-01-02
+Discharge Date   : 2025-01-04
+Total Stay Days  : 3
+----------------------------------------
+TOTAL BILL AMOUNT: ₹ 9000.0
+----------------------------------------
+      Thank you. Get well soon!
+----------------------------------------

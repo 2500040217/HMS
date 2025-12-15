@@ -1,0 +1,19 @@
+----------------------------------------
+             HOSPITAL BILL
+----------------------------------------
+Patient ID       : 404
+Name             : GEETHA
+Age              : 32
+Gender           : FEMALE
+Ward             : GENERAL
+Disease          : UNKNOWN
+Doctor Assigned  : DR.KUMAR
+----------------------------------------
+Admission Date   : 2025-01-03
+Discharge Date   : 2025-01-05
+Total Stay Days  : 3
+----------------------------------------
+TOTAL BILL AMOUNT: ₹ 3000.0
+----------------------------------------
+      Thank you. Get well soon!
+----------------------------------------
