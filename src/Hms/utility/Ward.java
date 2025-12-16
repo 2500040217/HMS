@@ -1,7 +1,14 @@
 package Hms.utility;
 
 public class Ward {
+	public static final String[] WARD_NAMES = {
+            "GENERAL", "ICU", "PRIVATE"
+    };
 
+    public static final int[] WARD_CAPACITY = {
+            20, 10, 5
+    };
+    
     private String wardName;
     private int totalBeds;
     private int occupiedBeds;

@@ -87,7 +87,7 @@ public class HmsMain {
         String gender = scanner.nextLine().trim();
 
         System.out.print("Disease: ");
-        String disease = scanner.nextLine().trim();
+        String Disease = scanner.nextLine().trim();
 
         System.out.print("Doctor Assigned: ");
         String doctor = scanner.nextLine().trim();
@@ -95,7 +95,7 @@ public class HmsMain {
         System.out.print("Ward (GENERAL/ICU/PRIVATE): ");
         String wardName = scanner.nextLine().trim().toUpperCase();
 
-        patientService.admitPatient(id, name, age, gender, disease, doctor, wardName);
+        patientService.admitPatient(id, name, age, gender, Disease, doctor, wardName);
         fileIO.savePatients(patientService.listAllPatients());
         
         System.out.println("Patient admitted successfully!");
@@ -137,9 +137,31 @@ public class HmsMain {
     }
 
     private void analytics() {
-        System.out.println("Average Stay (days): " + AnalyticsService.calculateAverageStay(patientService.listAllPatients()));
-        System.out.println("Ward Stats: " + AnalyticsService.calculateWardStats(patientService.listAllPatients()));
+
+        System.out.println("\n===== HOSPITAL ANALYTICS =====");
+
+        // ARRAY-BASED WARD ALLOCATION (PROOF)
+        System.out.println("Ward Allocation (Array Based):");
+        for (int i = 0; i < Ward.WARD_NAMES.length; i++) {
+            System.out.println(
+                Ward.WARD_NAMES[i] + " : Total Beds = " + Ward.WARD_CAPACITY[i]
+            );
+        }
+
+        System.out.println("--------------------------------");
+
+        // STREAM-BASED ANALYTICS
+        System.out.println("Average Stay (days): " +
+            AnalyticsService.calculateAverageStay(
+                patientService.listAllPatients()));
+
+        System.out.println("Ward Stats (Admitted Patients): " +
+            AnalyticsService.calculateWardStats(
+                patientService.listAllPatients()));
+
+        System.out.println("================================\n");
     }
+
 
     private void saveAndExit() {
         try {

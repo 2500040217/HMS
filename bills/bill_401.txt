@@ -1,0 +1,19 @@
+----------------------------------------
+             HOSPITAL BILL
+----------------------------------------
+Patient ID       : 401
+Name             : RAHUL
+Age              : 25
+Gender           : MALE
+Ward             : ICU
+Disease          : UNKNOWN
+Doctor Assigned  : DR.KISHORE
+----------------------------------------
+Admission Date   : 2024-12-01
+Discharge Date   : 2024-12-03
+Total Stay Days  : 3
+----------------------------------------
+TOTAL BILL AMOUNT: ₹ 7500.0
+----------------------------------------
+      Thank you. Get well soon!
+----------------------------------------

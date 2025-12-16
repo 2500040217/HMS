@@ -1,28 +1,51 @@
 package Hms.utility;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class AnalyticsService {
 
+    /**
+     * Calculates average stay length (in days)
+     * Uses Java Streams
+     */
     public static double calculateAverageStay(List<Patient> patients) {
-        List<Long> stays = patients.stream()
-                .filter(p -> p.getDischargeDate() != null)
-                .map(Patient::calculateStayDays)
-                .collect(Collectors.toList());
-        if (stays.isEmpty()) return 0.0;
-        double sum = stays.stream().mapToDouble(Long::doubleValue).sum();
-        return sum / stays.size();
+
+        return patients.stream()
+                .filter(p -> p.getDischargeDate() != null) // discharged patients
+                .mapToLong(Patient::calculateStayDays)
+                .average()
+                .orElse(0.0);
     }
 
-    public static Map<String, Integer> calculateWardStats(List<Patient> patients) {
-        Map<String, Integer> map = new HashMap<>();
-        for (Patient p : patients) {
-            if (p.getDischargeDate() == null) {
-                String ward = p.getWardName().toUpperCase();
-                map.put(ward, map.getOrDefault(ward, 0) + 1);
-            }
-        }
-        return map;
+    /**
+     * Calculates ward-wise occupancy count
+     * Uses Java Streams
+     */
+    public static Map<String, Long> calculateWardStats(List<Patient> patients) {
+
+        return patients.stream()
+                .filter(p -> p.getDischargeDate() == null) // currently admitted
+                .collect(Collectors.groupingBy(
+                        p -> p.getWardName().toUpperCase(),
+                        Collectors.counting()
+                ));
+    }
+
+    /**
+     * Calculates overall occupancy percentage
+     * Uses Java Streams
+     */
+    public static double calculateOccupancyPercentage(
+            List<Patient> patients, int totalBeds) {
+
+        long admittedCount = patients.stream()
+                .filter(p -> p.getDischargeDate() == null)
+                .count();
+
+        if (totalBeds == 0) return 0.0;
+
+        return (admittedCount * 100.0) / totalBeds;
     }
 }
